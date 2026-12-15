@@ -1,0 +1,29 @@
+{
+  "name": "video-source-extractor-ext",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "npm run build && node test/e2e.mjs",
+    "build": "node build.mjs",
+    "package": "npm run build && node package.mjs",
+    "icons": "node icons.mjs",
+    "test:ui": "node test/ui-harness.mjs",
+    "test:live": "node test/live.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "hls.js": "^1.5.17",
+    "playwright-core": "^1.62.0"
+  },
+  "dependencies": {
+    "lit": "^3.2.1"
+  }
+}

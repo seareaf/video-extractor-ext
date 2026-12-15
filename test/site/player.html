@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>VidSrc Test Player</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; }
+      video { width: 100%; height: 100%; display: block; }
+      #tip { position: fixed; left: 8px; top: 8px; color: #ccc; font: 12px/1.4 sans-serif; }
+    </style>
+    <script src="/hls.min.js"></script>
+  </head>
+  <body>
+    <video controls autoplay muted playsinline></video>
+    <div id="tip"></div>
+    <script>
+      const url = new URL(location.href).searchParams.get('src');
+      const v = document.querySelector('video');
+      const tip = document.getElementById('tip');
+      if (url) {
+        tip.textContent = 'Test player · ' + url.slice(0, 60);
+        // 模拟真实站点的两种形态：能挂 m3u8 就用 hls.js，否则退回 mp4
+        if (/\.m3u8/.test(url) && window.Hls && window.Hls.isSupported()) {
+          const hls = new Hls();
+          hls.loadSource(url);
+          hls.attachMedia(v);
+        } else {
+          v.src = url;
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "视频源提取 + 内置播放器",
+  "short_name": "VidSrc",
+  "version": "1.0.0",
+  "description": "检测网页中的视频，用独立播放器播放 HLS、MP4 和 WebM，或接管网页原有的视频播放器。",
+  "minimum_chrome_version": "111",
+  "permissions": ["webRequest", "scripting", "activeTab", "webNavigation"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "提取本页视频源 (Alt+Shift+V)" },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "扫描本页视频源"
+    }
+  },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["page-hook.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}

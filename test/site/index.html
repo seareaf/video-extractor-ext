@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>测试站：内联 JSON、iframe、动态渲染</title>
+    <style>
+      body { font: 15px/1.6 -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; max-width: 860px; margin: 40px auto; padding: 0 20px; background: #fafafa; color: #222; }
+      h1 { font-size: 22px; }
+      .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 16px; margin: 16px 0; }
+      iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; background: #000; }
+      code { background: #f0f0f0; padding: 1px 5px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <h1>VidSrc 测试页 1：页面源码里的直链 + iframe 播放器</h1>
+    <p>下面这块 <code>&lt;script type="application/json"&gt;</code> 里写了一个 HLS 地址（转义过的），扩展应该能从源码里扫出来。</p>
+
+    <div class="card">
+      <h3>页面内嵌 iframe 播放器</h3>
+      <!-- 第三方播放页：用一个自带 hls.js 的小播放器模拟，地址从页面 HTML 传进去 -->
+      <iframe id="frame" title="player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      <p style="font-size: 13px; color: #777">这个 iframe 里的播放器只会通过 JS 请求 m3u8。扩展应能通过名称抓取，或从 URL 的 <code>?src=</code> 参数里识别出地址。</p>
+    </div>
+
+    <div class="card">
+      <h3>延迟 2 秒才出现的 &lt;video&gt;</h3>
+      <div id="late"></div>
+    </div>
+
+    <script type="application/json" id="config">
+      { "title": "Big Buck Bunny", "source": "https:\/\/test-streams.mux.dev\/x36xhzz\/x36xhzz.m3u8" }
+    </script>
+
+    <script>
+      const HLS = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
+      const MP4 = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.mp4';
+      const frame = document.getElementById('frame');
+      // 常见「播放页 + 参数」的写法：iframe 地址里带视频地址
+      frame.src = 'player.html?src=' + encodeURIComponent(HLS);
+
+      setTimeout(() => {
+        const d = document.createElement('div');
+        d.innerHTML = `<video controls width="100%" src="${MP4}" poster=""></video>`;
+        document.getElementById('late').appendChild(d.firstElementChild);
+      }, 2000);
+    </script>
+  </body>
+</html>

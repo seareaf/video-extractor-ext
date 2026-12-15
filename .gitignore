@@ -1,0 +1,7 @@
+.npm-cache/
+.npmrc
+.DS_Store
+node_modules/
+test/output/
+dist/
+release/
